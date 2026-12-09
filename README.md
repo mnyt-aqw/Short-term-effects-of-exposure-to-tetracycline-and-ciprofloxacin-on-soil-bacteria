@@ -24,7 +24,7 @@ This document describes the bioinformatics workflow used to analyze the effects 
 
 ### Assembly and Mapping
 
-First, metagenomic reads from each sample series were co-assembled using Megahit version 1.2.9, which is designed to handle large and complex metagenomes efficiently.
+First, metagenomic reads from each sample series were co-assembled using Megahit, which is designed to handle large and complex metagenomes efficiently.
 
 ```bash
 megahit --presets meta-large \
@@ -137,4 +137,4 @@ Prodigal was used to predict protein-coding sequences in each MAG. These predict
 
 ## Data analysis
 
-The entire data analysis can be found in this notebook `data_analysis.ipynb`. To recreate the environment you can build a Docker container using the `Dockerfile`.
+The entire data analysis can be found in this notebook `data_analysis.ipynb`. To recreate the environment you can build an Apptainer container using the `container.def`.
