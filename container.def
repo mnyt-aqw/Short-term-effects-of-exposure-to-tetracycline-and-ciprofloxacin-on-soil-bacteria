@@ -1,0 +1,113 @@
+Bootstrap: docker
+From: continuumio/miniconda3:23.5.2-0
+
+%environment
+    export DEBIAN_FRONTEND=noninteractive
+    export QUARTO_VERSION=1.4.549
+    export LC_ALL=C
+    export PATH=/opt/conda/bin:$PATH
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+
+    echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections
+
+    apt-get update && apt-get install -y --no-install-recommends \
+        pandoc \
+        wget \
+        original-awk \
+        wget \
+        pandoc-citeproc \
+        fonts-liberation \
+        curl \
+        gdebi-core \
+        librsvg2-bin \
+        texlive-xetex \
+        texlive-fonts-recommended \
+        texlive-plain-generic \
+        && apt-get clean \
+        && rm -rf /var/lib/apt/lists/*
+
+    mkdir -p /input
+    mkdir -p /opt/conda/pkgs/cache
+
+    # Use libmamba solver in base conda (much faster than classic)
+    /opt/conda/bin/conda install mamba -n base -c conda-forge -y
+
+    # Channels: drop defaults, strict priority
+    conda config --remove channels defaults || true
+    conda config --add channels bioconda
+    conda config --add channels conda-forge
+    conda config --set channel_priority strict
+
+    mkdir -p /opt/conda/pkgs/cache
+
+    # --- Pass 1: Python stack + bioinformatics tools ---
+    mamba install -y \
+        jupyterlab==4.0.11 \
+       nbconvert \
+       r-base==4.3.2 \
+       r-reticulate \
+       r-shiny \
+       r-htmltools \
+       r-knitr \
+       r-jsonlite \
+       r-rmarkdown \
+       r-renv \
+       r-remotes \
+       r-vegan \
+       r-codetools \
+       r-irkernel \
+       r-tidyverse==2.0.0 \
+       r-ggpubr \
+       r-ggbreak \
+       r-patchwork \
+       r-egg \
+       r-scales \
+       r-pheatmap \
+       r-ggpubr \
+       r-glue \
+       r-cnogpro \
+       r-corrplot \
+       r-ggrepel \
+       r-ape \
+       r-ggbeeswarm \
+       r-viridislite \
+       r-lme4 \
+       rpy2 \
+       itables \
+       matplotlib-venn \
+       openpyxl \
+       plotnine==0.13.0 \
+       pandas==2.2.0 \
+       seaborn==0.13.2 \
+       numpy==1.26.3 \
+       scipy==1.12.0 \
+       matplotlib==3.8.2 \
+       numpy==1.26.3 \
+       scikit-learn==1.4.2 \
+       plotly==5.18.0 \
+       statsmodels==0.14.1 \
+       scikit-bio==0.6.2 \
+       venn \
+       Pyarrow \
+       biopython \
+       r-viridis \
+       r-glue \
+       r-ggrepel \
+       r-ape \
+       r-paletteer \
+       bioconductor-edger \
+       bioconductor-ggtree \
+       bioconductor-ggtreeextra \
+       bioconductor-treeio \
+       bioconductor-rnaseqpower \
+       -y --quiet
+
+    # pip-only package
+    pip install venn
+
+    apt-get autoremove -y && apt-get clean
+
+%runscript
+    exec "$@"
