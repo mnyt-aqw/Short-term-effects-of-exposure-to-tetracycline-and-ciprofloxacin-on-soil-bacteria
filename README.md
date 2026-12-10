@@ -2,9 +2,7 @@
 
 ## Read-based analysis
 
-The entire read-based analysis was performed in a Nextflow pipeline found in the `read_based_pipeline` directory.  
-
-A Nextflow pipeline for analyzing antimicrobial resistance genes (ARGs) in soil metagenomes, with focus on their association with mobile genetic elements.
+The entire read-based analysis was performed in a Nextflow pipeline defined in the `main.nf` and `nextflow.config` files.  
 
 ### Gene Detection
 
@@ -133,7 +131,7 @@ diamond makedb --in ${CARD} -d CARD_db
 diamond blastp --db CARD_db.dmnd --query {MAG_NAME}_protein.translations.faa --out {MAG_NAME}.tsv --threads 1 --id 90 --subject-cover 80 --query-cover 80 --outfmt 6 -k0
 ```
 
-Prodigal was used to predict protein-coding sequences in each MAG. These predicted proteins were then searched against the Comprehensive Antibiotic Resistance Database (CARD) using DIAMOND, a high-performance BLAST alternative. The search parameters (`--id 90 --subject-cover 80 --query-cover 80`) were set to be relatively stringent to minimize false positives, requiring 90% sequence identity and 80% coverage of both query and subject sequences.
+Prodigal was used to predict protein-coding sequences in each MAG. These predicted proteins were then searched against the Comprehensive Antibiotic Resistance Database (CARD) using DIAMOND. The search parameters (`--id 90 --subject-cover 80 --query-cover 80`) were set to be relatively stringent to minimize false positives, requiring 90% sequence identity and 80% coverage of both query and subject sequences.
 
 ## Data analysis
 
